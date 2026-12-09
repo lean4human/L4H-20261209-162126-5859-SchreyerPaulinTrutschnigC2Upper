@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162126-5859-SchreyerPaulinTrutschnigC2Upper",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Given a bivariate extreme-value copula law $\\mu$, set $D=(U_1-U_2)(V_1-V_2)$ for two independent draws $(U_1,V_1)$ and $(U_2,V_2)$ with law $\\mu$. Write Kendall's tau as $\\tau(\\mu)=\\Pr(D>0)-\\Pr(D<0)$ and Spearman's rho as $\\rho(\\mu)=12\\int uv\\,d\\mu(u,v)-3$.\n\nDoes every such law satisfy the following inequality?\n\n$$\n\\rho(\\mu)\\le \\frac{3\\tau(\\mu)}{2+\\tau(\\mu)^3}\n  -\\frac{(1-\\tau(\\mu))^2\\tau(\\mu)^4}{3}.\n$$",
+          "title": "Schreyer–Paulin–Trutschnig Conjecture (C2), upper bound for extreme-value copulas",
+          "value": "For a given Kendall’s tau, the conjecture proposes an explicit upper limit on Spearman’s rho within the class of bivariate extreme-value copulas."
+        },
+        "zh": {
+          "statement": "设 $\\mu$ 为二元极值 Copula 的概率律。取服从 $\\mu$ 的两个独立样本 $(U_1,V_1)$ 和 $(U_2,V_2)$，令 $D=(U_1-U_2)(V_1-V_2)$。Kendall 的秩相关系数为 $\\tau(\\mu)=\\Pr(D>0)-\\Pr(D<0)$，Spearman 的秩相关系数为 $\\rho(\\mu)=12\\int uv\\,d\\mu(u,v)-3$。\n\n问每个这样的概率律是否都满足下列不等式？\n\n$$\n\\rho(\\mu)\\le \\frac{3\\tau(\\mu)}{2+\\tau(\\mu)^3}\n  -\\frac{(1-\\tau(\\mu))^2\\tau(\\mu)^4}{3}.\n$$",
+          "title": "Schreyer–Paulin–Trutschnig 猜想（C2）的极值 Copula 上界",
+          "value": "该猜想为给定 Kendall 秩相关系数的二元极值 Copula 提出了显式的 Spearman 秩相关系数上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manuela Schreyer",
+          "Roland Paulin",
+          "Wolfgang Trutschnig"
+        ],
+        "locator": "Section 6, printed p. 18, Conjecture (C2), right-hand inequality with the function R_ev.",
+        "path": "README.md",
+        "prior_credit": "Schreyer, Paulin and Trutschnig pose the upper bound in Conjecture (C2). At the cited revision, TrureTuring’s C2Kendall.result refutes this bound using a max-stable copula law with uniform marginals.",
+        "revision": "c17b2d1e4d3a47a165cd6316731f7ae43fecd361",
+        "sha256": "608946d321019921094ac411c4baf24410ca77cc0448323d8b7f0ad07c80c8c5"
+      },
+      "state": "preparing",
+      "target_digest": "764baf32b82d283a6629a19c2a9c7f9fcda4173290fbbfb8dd463d5502b6607f"
+    }
+  }
 }
