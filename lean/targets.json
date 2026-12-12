@@ -24,6 +24,30 @@
           "value": "该猜想为给定 Kendall 秩相关系数的二元极值 Copula 提出了显式的 Spearman 秩相关系数上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The margin constraints give zero distribution-function values when either coordinate is zero and the appropriate one-dimensional margin when the other is one. Positive exponents include these endpoints. Ties contribute zero to signed concordance. The ceiling denominator stays positive on the full range of Kendall’s tau.",
+        "correspondence": {
+          "conclusion": "For each admissible law the Spearman coefficient is at most the fraction with numerator three times Kendall’s tau and denominator two plus its cube, minus one third of the squared complement times the fourth power.",
+          "correspondence": "The probability product makes the two draws independent. The signs of the difference product choose the same concordant and discordant pairs as in the paper. The mixed moment is the integral in equation two, and each term of the proposed right-hand bound appears in Lean.",
+          "definitions": "Section 2 associates each copula with its doubly stochastic measure. Its extension to the real plane has uniform unit interval marginals. Section 1 defines signed concordance and the normalized mixed moment for the two rank correlations.",
+          "hypotheses": "The target assumes a Borel probability law on the real plane with both coordinate pushforwards uniform on the closed unit interval. Its joint distribution function must obey the max-stability identity at every unit-square point and for every positive real exponent.",
+          "reviewer": "site-review-BLYDaXaG8iujVooPa6CFyo2f_Lp1GqECGRBF4vna350",
+          "scope": "The right-hand inequality is independently answerable from the lower inequality in Conjecture C2. Section 6 also raises the broader sharp region problem and gives separate conjectures for exchangeable and Archimedean copulas.",
+          "source_statement": "Section 6 on printed page 18 of the second arXiv version explicitly proposes the right-hand inequality of Conjecture C2 for the entire class of bivariate extreme-value copulas."
+        },
+        "dependencies": "The frozen statement imports Mathlib and specifies the measures, distribution-function identity, rank correlations and upper bound directly. The cited upstream result separately supplies a counterexample and is used only in the proof submission.",
+        "domains": "The joint law is a real-plane Borel probability measure concentrated on the closed unit square by its two uniform marginals. The copula distribution function is evaluated on that square. Both statistics and the ceiling use real arithmetic.",
+        "evidence": {
+          "audit_sha256": "6110578c9465a71c7362580d1ff8becdcb2815ef810ad6f1311028489947ae13",
+          "owner_pull_request": 1,
+          "proposal_sha256": "295cf2fb7afb3e1319ce13427ac69ecfde6687220f1543112c1ac8b06f948ccf"
+        },
+        "nonvacuity": "The independent product of the two uniform margins is max-stable and gives equality at the zero correlation pair. The comonotonic copula with both coordinates equal is also max-stable and gives equality at the unit correlation pair.",
+        "preparer": "site-publication-c17b2d1e4d3a47a165cd6316731f7ae43fecd361",
+        "reviewer": "site-review-BLYDaXaG8iujVooPa6CFyo2f_Lp1GqECGRBF4vna350",
+        "source_sha256": "608946d321019921094ac411c4baf24410ca77cc0448323d8b7f0ad07c80c8c5",
+        "target_digest": "764baf32b82d283a6629a19c2a9c7f9fcda4173290fbbfb8dd463d5502b6607f"
+      },
       "source": {
         "authors": [
           "Manuela Schreyer",
@@ -36,7 +60,7 @@
         "revision": "c17b2d1e4d3a47a165cd6316731f7ae43fecd361",
         "sha256": "608946d321019921094ac411c4baf24410ca77cc0448323d8b7f0ad07c80c8c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "764baf32b82d283a6629a19c2a9c7f9fcda4173290fbbfb8dd463d5502b6607f"
     }
   }
