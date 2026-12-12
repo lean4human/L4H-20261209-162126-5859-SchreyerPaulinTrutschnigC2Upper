@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two pushforwards force both coordinates into the closed unit interval almost surely. The uniform margins give zero mass to either endpoint in each coordinate.",
+      "clause": "copula-law",
+      "conclusion": "These conditions identify a doubly stochastic measure in the sense of Section 2 after restricting the joint law to the unit square.",
+      "definitions": "Restricting one-dimensional Lebesgue measure to the closed unit interval gives the uniform marginal measure used for both coordinate pushforwards.",
+      "dependencies": "The conditions use Mathlib probability measures, measurable coordinate projections, and restricted real volume.",
+      "hypotheses": "The two equalities impose a separate uniform marginal in each coordinate. Dependence between the coordinates of a single draw is unrestricted apart from max-stability.",
+      "nonvacuity": "The product of the two uniform margins is a probability law with both required pushforwards and is an admissible max-stable example.",
+      "quantifiers": "The target ranges over every real-plane Borel measure and requires unit total mass and both coordinate marginals.",
+      "scope_and_credit": "The measure correspondence comes from Section 2, printed page four, of Schreyer, Paulin and Trutschnig’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed interval includes zero and one. The margins and positive exponent make the max-stability identity consistent at each edge, including corners.",
+      "clause": "max-stability",
+      "conclusion": "The real-valued measure of the powered rectangle equals the corresponding unpowered rectangle value raised to the same exponent.",
+      "definitions": "The joint distribution function is the real value of the measure of the product of the two closed lower rays. This equals the paper’s closed lower rectangle within the unit square.",
+      "dependencies": "The rectangle identity uses Mathlib’s closed lower rays, set products, finite measure values as real numbers and real exponentiation.",
+      "hypotheses": "Both coordinates satisfy the closed unit interval constraints and the exponent is positive. The marginal support and total mass ensure finite rectangle masses.",
+      "nonvacuity": "The independent copula has the product distribution function and obeys the identity. The comonotonic copula with minimum as distribution function also obeys it.",
+      "quantifiers": "The identity is required for all real coordinate arguments in the closed unit interval and every positive real exponent.",
+      "scope_and_credit": "Section 6 identifies the extreme-value copula class for C2. The max-stable distribution-function identity is the defining property of that class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero difference in either coordinate is counted by neither strict sign condition. Under independent draws and the continuous marginals, such ties occur with probability zero.",
+      "clause": "kendall-tau",
+      "conclusion": "The signed concordance agrees with Section 1. With atomless margins, the two possible concordant directions each have probability equal to the joint distribution function integrated against the law, giving equation one.",
+      "definitions": "The difference product is positive when both coordinates are ordered the same way and negative when the two orderings differ. The statistic subtracts the second event probability from the first.",
+      "dependencies": "The statement uses Mathlib’s product measure of the two draws and converts finite event measures to real numbers.",
+      "hypotheses": "The sample independence is across the two draws. The two coordinates within each draw have the admissible copula law.",
+      "nonvacuity": "With independent uniform coordinates the concordance and discordance probabilities coincide. A comonotonic uniform pair makes the concordance probability one.",
+      "quantifiers": "The statistic uses two independent draws from the same joint law. The product of the law with itself ranges over both full coordinate pairs.",
+      "scope_and_credit": "The signed concordance definition is in Section 1 on printed page one and its copula integral form is equation one on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Uniform unit interval coordinates have positive variance, so the Pearson correlation of these ranks also has a defined normalization.",
+      "clause": "spearman-rho",
+      "conclusion": "The real integral in Lean gives the product moment on the square and applies the normalization in the paper without changing the statistic.",
+      "definitions": "Spearman’s rho is twelve times the expectation of the product of the coordinates with three subtracted, as in equation two.",
+      "dependencies": "The expression uses Mathlib’s real-valued integral against the joint measure and the two coordinate projections.",
+      "hypotheses": "Both coordinates are already uniform ranks. Their product is bounded on the almost-sure unit square and therefore integrable under the probability law.",
+      "nonvacuity": "The mixed moment is one quarter for the independent copula and one third for the comonotonic copula, giving rank correlations zero and one.",
+      "quantifiers": "The normalized mixed moment is taken over the same law that enters the hypotheses and Kendall coefficient.",
+      "scope_and_credit": "The normalization is the copula formula in Section 1, equation two, printed page two of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The possible Kendall coefficient lies between minus one and one so the denominator is positive. The weak comparison permits equality at zero and one.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The non-strict comparison has Spearman’s rho on the left and the conjectured ceiling on the right. The displayed formula agrees term by term with the C2 right-hand side.",
+      "definitions": "The ceiling divides three times Kendall’s tau by two plus its cube and subtracts one third of the squared complement times the fourth power.",
+      "dependencies": "The conclusion uses the frozen statistics and real arithmetic. The separate pinned Trureturing declaration refutes the universal upper inequality using an admissible counterexample.",
+      "hypotheses": "Admissibility is exactly the probability, uniform margins and max-stability predicate in the preceding clauses.",
+      "nonvacuity": "The independent and comonotonic laws satisfy the hypotheses and give equality. A single admissible strict exceedance is enough to refute the universal upper inequality.",
+      "quantifiers": "The upper inequality is asserted for every law that satisfies the copula and max-stability hypotheses, with the same law supplying both correlations.",
+      "scope_and_credit": "Schreyer, Paulin and Trutschnig posed the right-hand inequality in Section 6, printed page eighteen. The C2 lower bound is a separately recorded assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "295cf2fb7afb3e1319ce13427ac69ecfde6687220f1543112c1ac8b06f948ccf",
+  "repository": "lean4human/L4H-20261209-162126-5859-SchreyerPaulinTrutschnigC2Upper",
+  "reviewer_operation": "site-review-BLYDaXaG8iujVooPa6CFyo2f_Lp1GqECGRBF4vna350",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for the probability law and both margins, the defining extreme-value identity and its full domain, both rank correlations of that same law, and the universal weak upper inequality in Conjecture C2. The paper’s right-hand inequality has been checked independently of its left-hand inequality against both decoded languages and the frozen Lean target.",
+  "source_digest": "608946d321019921094ac411c4baf24410ca77cc0448323d8b7f0ad07c80c8c5",
+  "target_id": "proposition"
+}
