@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The law $\\mu$ is a Borel probability measure on $\\mathbb{R}^2$ with both marginals uniform on $[0,1]$.",
+      "id": "copula-law",
+      "lean_fragment": "noncomputable def SchreyerPaulinTrutschnigC2.uniform01 : Measure ℝ :=\n  volume.restrict (Icc 0 1)\n\n/-- A bivariate copula law with a max-stable joint distribution function. -/\ndef SchreyerPaulinTrutschnigC2.IsMaxStableCopulaLaw (μ : Measure (ℝ × ℝ)) : Prop :=\n  IsProbabilityMeasure μ ∧\n    μ.map Prod.fst = SchreyerPaulinTrutschnigC2.uniform01 ∧\n    μ.map Prod.snd = SchreyerPaulinTrutschnigC2.uniform01",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its joint distribution function $C(u,v)=\\mu(({-\\infty},u]\\times({-\\infty},v])$ satisfies $C(u^r,v^r)=C(u,v)^r$ for every $u,v\\in[0,1]$ and every real $r>0$.",
+      "id": "max-stability",
+      "lean_fragment": "∀ u v r : ℝ, u ∈ Icc 0 1 → v ∈ Icc 0 1 → 0 < r →\n      (μ (Iic (u ^ r) ×ˢ Iic (v ^ r))).toReal = (μ (Iic u ×ˢ Iic v)).toReal ^ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "set $D=(U_1-U_2)(V_1-V_2)$ for two independent draws $(U_1,V_1)$ and $(U_2,V_2)$ with law $\\mu$. Write Kendall's tau as $\\tau(\\mu)=\\Pr(D>0)-\\Pr(D<0)$",
+      "id": "kendall-tau",
+      "lean_fragment": "noncomputable def SchreyerPaulinTrutschnigC2.kendallTau (μ : Measure (ℝ × ℝ)) : ℝ :=\n  ((μ.prod μ) {p | 0 < (p.1.1 - p.2.1) * (p.1.2 - p.2.2)}).toReal -\n    ((μ.prod μ) {p | (p.1.1 - p.2.1) * (p.1.2 - p.2.2) < 0}).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Spearman's rho as $\\rho(\\mu)=12\\int uv\\,d\\mu(u,v)-3$.",
+      "id": "spearman-rho",
+      "lean_fragment": "noncomputable def SchreyerPaulinTrutschnigC2.spearmanRho (μ : Measure (ℝ × ℝ)) : ℝ :=\n  12 * (∫ p, p.1 * p.2 ∂μ) - 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such law satisfy the following inequality?\n\n$$\n\\rho(\\mu)\\le \\frac{3\\tau(\\mu)}{2+\\tau(\\mu)^3}\n  -\\frac{(1-\\tau(\\mu))^2\\tau(\\mu)^4}{3}.\n$$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "noncomputable def wishpool_target_prop : Prop :=\n  ∀ μ : Measure (ℝ × ℝ), SchreyerPaulinTrutschnigC2.IsMaxStableCopulaLaw μ →\n    let t := SchreyerPaulinTrutschnigC2.kendallTau μ\n    SchreyerPaulinTrutschnigC2.spearmanRho μ ≤\n      3 * t / (2 + t ^ 3) - (1 - t) ^ 2 * t ^ 4 / 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c17b2d1e4d3a47a165cd6316731f7ae43fecd361",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the upper inequality for every bivariate extreme-value copula through a joint probability law with uniform marginals and a max-stable distribution function. It computes Kendall’s tau by signed concordance and Spearman’s rho by the normalized mixed moment.",
+      "credit": "Manuela Schreyer, Roland Paulin and Wolfgang Trutschnig proposed the bound in the second arXiv version of their paper. Trureturing supplied the cited formal disproof using a six-clock copula law. The upstream Lean file credits Marcus Rockel for the adapted integral substitutions.",
+      "motivation": "Fixing Kendall’s tau measures one aspect of dependence. The conjecture proposes an explicit ceiling for Spearman’s rho at that value within the class of bivariate extreme-value copulas.",
+      "statement": "Given a bivariate extreme-value copula law $\\mu$, set $D=(U_1-U_2)(V_1-V_2)$ for two independent draws $(U_1,V_1)$ and $(U_2,V_2)$ with law $\\mu$. Write Kendall's tau as $\\tau(\\mu)=\\Pr(D>0)-\\Pr(D<0)$ and Spearman's rho as $\\rho(\\mu)=12\\int uv\\,d\\mu(u,v)-3$.\n\nDoes every such law satisfy the following inequality?\n\n$$\n\\rho(\\mu)\\le \\frac{3\\tau(\\mu)}{2+\\tau(\\mu)^3}\n  -\\frac{(1-\\tau(\\mu))^2\\tau(\\mu)^4}{3}.\n$$",
+      "title": "Schreyer–Paulin–Trutschnig Conjecture (C2), upper bound for extreme-value copulas"
+    },
+    "zh": {
+      "contribution": "形式目标将右侧上界表述为对所有二元极值 Copula 的断言。它用具有均匀边缘分布和极大稳定联合分布函数的概率律表示这类 Copula，以同序与反序概率之差计算 Kendall 系数，以归一化混合矩计算 Spearman 系数。",
+      "credit": "Manuela Schreyer、Roland Paulin 和 Wolfgang Trutschnig 在论文的第二版 arXiv 预印本中提出该上界。Trureturing 构造六个时钟生成的 Copula 概率律，给出了所引形式化否证。上游 Lean 文件注明积分换元部分改编自 Marcus Rockel 的工作。",
+      "motivation": "Kendall 的秩相关系数刻画依赖结构的一个方面。给定该系数，原猜想为二元极值 Copula 的 Spearman 秩相关系数提出了一个显式上界。",
+      "statement": "设 $\\mu$ 为二元极值 Copula 的概率律。取服从 $\\mu$ 的两个独立样本 $(U_1,V_1)$ 和 $(U_2,V_2)$，令 $D=(U_1-U_2)(V_1-V_2)$。Kendall 的秩相关系数为 $\\tau(\\mu)=\\Pr(D>0)-\\Pr(D<0)$，Spearman 的秩相关系数为 $\\rho(\\mu)=12\\int uv\\,d\\mu(u,v)-3$。\n\n问每个这样的概率律是否都满足下列不等式？\n\n$$\n\\rho(\\mu)\\le \\frac{3\\tau(\\mu)}{2+\\tau(\\mu)^3}\n  -\\frac{(1-\\tau(\\mu))^2\\tau(\\mu)^4}{3}.\n$$",
+      "title": "Schreyer–Paulin–Trutschnig 猜想（C2）的极值 Copula 上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162126-5859-SchreyerPaulinTrutschnigC2Upper",
+  "review_scope": {
+    "boundary_cases": "The margin constraints give zero distribution-function values when either coordinate is zero and the appropriate one-dimensional margin when the other is one. Positive exponents include these endpoints. Ties contribute zero to signed concordance. The ceiling denominator stays positive on the full range of Kendall’s tau.",
+    "correspondence": {
+      "conclusion": "For each admissible law the Spearman coefficient is at most the fraction with numerator three times Kendall’s tau and denominator two plus its cube, minus one third of the squared complement times the fourth power.",
+      "correspondence": "The probability product makes the two draws independent. The signs of the difference product choose the same concordant and discordant pairs as in the paper. The mixed moment is the integral in equation two, and each term of the proposed right-hand bound appears in Lean.",
+      "definitions": "Section 2 associates each copula with its doubly stochastic measure. Its extension to the real plane has uniform unit interval marginals. Section 1 defines signed concordance and the normalized mixed moment for the two rank correlations.",
+      "hypotheses": "The target assumes a Borel probability law on the real plane with both coordinate pushforwards uniform on the closed unit interval. Its joint distribution function must obey the max-stability identity at every unit-square point and for every positive real exponent.",
+      "reviewer": "site-review-BLYDaXaG8iujVooPa6CFyo2f_Lp1GqECGRBF4vna350",
+      "scope": "The right-hand inequality is independently answerable from the lower inequality in Conjecture C2. Section 6 also raises the broader sharp region problem and gives separate conjectures for exchangeable and Archimedean copulas.",
+      "source_statement": "Section 6 on printed page 18 of the second arXiv version explicitly proposes the right-hand inequality of Conjecture C2 for the entire class of bivariate extreme-value copulas."
+    },
+    "dependencies": "The frozen statement imports Mathlib and specifies the measures, distribution-function identity, rank correlations and upper bound directly. The cited upstream result separately supplies a counterexample and is used only in the proof submission.",
+    "domains": "The joint law is a real-plane Borel probability measure concentrated on the closed unit square by its two uniform marginals. The copula distribution function is evaluated on that square. Both statistics and the ceiling use real arithmetic.",
+    "nonvacuity": "The independent product of the two uniform margins is max-stable and gives equality at the zero correlation pair. The comonotonic copula with both coordinates equal is also max-stable and gives equality at the unit correlation pair.",
+    "preparer": "site-publication-c17b2d1e4d3a47a165cd6316731f7ae43fecd361",
+    "reviewer": "site-review-BLYDaXaG8iujVooPa6CFyo2f_Lp1GqECGRBF4vna350",
+    "source_sha256": "608946d321019921094ac411c4baf24410ca77cc0448323d8b7f0ad07c80c8c5",
+    "target_digest": "764baf32b82d283a6629a19c2a9c7f9fcda4173290fbbfb8dd463d5502b6607f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manuela Schreyer",
+      "Roland Paulin",
+      "Wolfgang Trutschnig"
+    ],
+    "locator": "Section 6, printed p. 18, Conjecture (C2), right-hand inequality with the function R_ev.",
+    "path": "README.md",
+    "prior_credit": "Schreyer, Paulin and Trutschnig pose the upper bound in Conjecture (C2). At the cited revision, TrureTuring’s C2Kendall.result refutes this bound using a max-stable copula law with uniform marginals.",
+    "revision": "c17b2d1e4d3a47a165cd6316731f7ae43fecd361",
+    "sha256": "608946d321019921094ac411c4baf24410ca77cc0448323d8b7f0ad07c80c8c5"
+  },
+  "source_digest": "608946d321019921094ac411c4baf24410ca77cc0448323d8b7f0ad07c80c8c5",
+  "sources": {
+    "README.md": {
+      "sha256": "608946d321019921094ac411c4baf24410ca77cc0448323d8b7f0ad07c80c8c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set\n\n/-- The uniform marginal law on the real unit interval. -/\nnoncomputable def SchreyerPaulinTrutschnigC2.uniform01 : Measure ℝ :=\n  volume.restrict (Icc 0 1)\n\n/-- A bivariate copula law with a max-stable joint distribution function. -/\ndef SchreyerPaulinTrutschnigC2.IsMaxStableCopulaLaw (μ : Measure (ℝ × ℝ)) : Prop :=\n  IsProbabilityMeasure μ ∧\n    μ.map Prod.fst = SchreyerPaulinTrutschnigC2.uniform01 ∧\n    μ.map Prod.snd = SchreyerPaulinTrutschnigC2.uniform01 ∧\n    ∀ u v r : ℝ, u ∈ Icc 0 1 → v ∈ Icc 0 1 → 0 < r →\n      (μ (Iic (u ^ r) ×ˢ Iic (v ^ r))).toReal = (μ (Iic u ×ˢ Iic v)).toReal ^ r\n\n/-- Kendall's tau as signed concordance of two independent draws from the law. -/\nnoncomputable def SchreyerPaulinTrutschnigC2.kendallTau (μ : Measure (ℝ × ℝ)) : ℝ :=\n  ((μ.prod μ) {p | 0 < (p.1.1 - p.2.1) * (p.1.2 - p.2.2)}).toReal -\n    ((μ.prod μ) {p | (p.1.1 - p.2.1) * (p.1.2 - p.2.2) < 0}).toReal\n\n/-- Spearman's rho as the normalized mixed moment of the uniform marginals. -/\nnoncomputable def SchreyerPaulinTrutschnigC2.spearmanRho (μ : Measure (ℝ × ℝ)) : ℝ :=\n  12 * (∫ p, p.1 * p.2 ∂μ) - 3\n\n/-- The right-hand inequality of Conjecture (C2) in arXiv:1502.04620v2. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ μ : Measure (ℝ × ℝ), SchreyerPaulinTrutschnigC2.IsMaxStableCopulaLaw μ →\n    let t := SchreyerPaulinTrutschnigC2.kendallTau μ\n    SchreyerPaulinTrutschnigC2.spearmanRho μ ≤\n      3 * t / (2 + t ^ 3) - (1 - t) ^ 2 * t ^ 4 / 3\n",
+    "state": "preparing",
+    "target_digest": "764baf32b82d283a6629a19c2a9c7f9fcda4173290fbbfb8dd463d5502b6607f"
+  },
+  "target_id": "proposition"
+}
